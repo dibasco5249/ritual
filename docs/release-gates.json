@@ -1,0 +1,11 @@
+{
+ "legal_operator_and_support_published": false,
+ "privacy_and_terms_reviewed_and_live": false,
+ "catalog_licensed_verified_and_seed_removed": false,
+ "supabase_rls_and_deletion_tested_on_staging": false,
+ "apple_signin_and_revocation_tested_on_device": false,
+ "physical_iphone_accessibility_and_core_loop_tested": false,
+ "weather_commercial_terms_confirmed": false,
+ "app_store_privacy_labels_match_services": false,
+ "trademark_and_app_name_checked": false
+}

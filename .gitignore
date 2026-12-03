@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+dist/
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision
+supabase/.temp/
+evidence/
+coverage/
+.DS_Store
+
+web-dist/

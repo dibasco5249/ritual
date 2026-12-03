@@ -1,0 +1,9 @@
+# Image and weather services
+
+`VisionProvider` is swappable. Manual catalog search and outfit tags always work. Without configured credentials, the photo workflow says analysis is unavailable and uploads nothing. The native picker previews the chosen image and asks the user to explicitly analyze it. The client compresses to a 1024-pixel JPEG before upload. Discard removes the selection from UI; no raw image is stored in app records. Temporary picker/manipulation files remain subject to operating-system cache cleanup.
+
+`analyze-image` verifies the Supabase session, enforces an hourly quota, caps payload size, and sends a fixed structured request to the configured OpenAI model. The model is limited to allowed catalog IDs or an allowlist of outfit tags. Outputs are filtered again; bottle identities always require user confirmation. Unknown bottles fall back to manual search. Neither images nor base64 content are deliberately logged. `store:false` is supplied, but provider retention rules must be reviewed separately; this is not a zero-retention guarantee.
+
+The adapter currently sends at most 500 catalog identities. Larger catalogs need a retrieval/OCR candidate stage. Test provider schema compatibility, refusals, malformed output, ambiguous editions, very large images and model timeouts on staging. The selected default model is configurable; no external inference has been executed as part of this build.
+
+`WeatherProvider` delegates to an authenticated function. The reference adapter uses Open-Meteo geocoding/current weather, avoids persistent coordinates, derives season by hemisphere, and supports manual overrides. Weather is explicitly fetched, not silently refreshed. Confirm current commercial terms or replace with a licensed provider before enabling `WEATHER_ENABLED`. The initial app context is labeled manual, never presented as detected weather. City disambiguation and richer feels-like/precipitation handling are follow-up work.

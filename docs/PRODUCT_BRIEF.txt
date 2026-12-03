@@ -1,0 +1,1915 @@
+You are acting as my senior product manager, founding engineer, mobile engineer, backend engineer, UX/UI designer, data engineer, AI engineer, QA engineer, and App Store launch lead.
+
+I want you to DESIGN AND BUILD a production-quality mobile application intended for release on the Apple App Store.
+
+Do not merely give me a product plan, wireframe, architecture diagram, pseudo-code, or recommendations. Create the actual working application, backend structure, database schema, recommendation system, reusable components, onboarding, sample data, tests, documentation, and App Store preparation assets/checklists that can reasonably be created in the development environment.
+
+When something requires an external account, API key, Apple Developer action, affiliate approval, legal review, or manual business decision, implement everything possible up to that boundary and clearly document the exact remaining action.
+
+Do not stop at an MVP-looking prototype. Build a polished V1 that could realistically be placed into TestFlight and prepared for App Store submission.
+
+# PRODUCT VISION
+
+Build a free personalized fragrance styling, fragrance wardrobe, layering, discovery, community-rating, and fragrance-commerce mobile application.
+
+The core idea is:
+
+"What should I smell like today?"
+
+A user creates a digital fragrance collection containing the perfumes/colognes they own.
+
+The application then recommends what fragrance or fragrance combination the user should wear based on contextual factors such as:
+
+- local temperature
+- weather
+- humidity where available
+- season
+- time of day
+- occasion
+- activity
+- outfit
+- the user's existing fragrance collection
+- their historical fragrance ratings
+- their preferred scent families
+- their previous layering experiences
+- personal longevity/performance observations
+- community ratings
+- community popularity
+- fragrances they repeatedly wear
+- fragrances or combinations they avoid
+
+The application should tell the user:
+
+- what fragrance(s) to wear
+- whether to layer scents
+- number of sprays of each fragrance
+- where on the body to apply each fragrance
+- which fragrance to apply first
+- whether scents should be layered directly or applied to different areas
+- estimated projection
+- estimated longevity
+- whether reapplication may be useful
+- approximately when to consider reapplying
+- why the recommendation was selected
+
+The experience should feel like having a PERSONAL SCENT STYLIST.
+
+It should NOT feel like a generic perfume database or an AI chatbot wrapped in an app.
+
+# CORE PRODUCT LOOP
+
+The application's central flywheel is:
+
+WEAR → RATE → LEARN → BUILD → DISCOVER → BUY → WEAR AGAIN
+
+Specifically:
+
+1. User creates their fragrance wardrobe.
+2. User asks what to wear.
+3. App evaluates context.
+4. App recommends a fragrance or layering combination.
+5. User follows application/spray instructions.
+6. Several hours later, user rates the experience.
+7. Rating data updates their personal Scent DNA.
+8. Personal recommendations improve.
+9. App identifies gaps in the user's collection.
+10. App recommends fragrances that genuinely complement the wardrobe.
+11. User may purchase through an affiliate link.
+12. New fragrance becomes part of their wardrobe.
+13. New combinations become available.
+
+This loop is the core product. Optimize the UX around it.
+
+# BUSINESS MODEL
+
+THE APP IS FREE.
+
+Do NOT implement a required monthly subscription or paywall for core functionality.
+
+The primary long-term monetization model is:
+
+1. Affiliate commerce
+2. Sponsored fragrance discovery
+3. Brand partnerships
+4. Sponsored product launches
+5. Potential aggregated/anonymized fragrance trend insights for brands in the future
+
+Affiliate recommendations must be clearly disclosed.
+
+Sponsored recommendations must NEVER secretly change the user's primary recommendation.
+
+The recommendation engine must prioritize what is best for the user, even when no affiliate relationship exists.
+
+Separate:
+
+"Recommended for you"
+
+from:
+
+"Sponsored"
+
+Trust is fundamental to the product.
+
+Never create dark patterns designed to trick users into purchases.
+
+# TARGET USERS
+
+Primary users:
+
+- fragrance enthusiasts
+- men who wear cologne
+- women who wear perfume
+- people new to fragrances
+- people with multiple bottles
+- people interested in fragrance layering
+- people who want help choosing what to wear
+- users interested in fashion/style
+- users interested in building a curated fragrance collection
+
+Do not make the application gender-exclusive.
+
+Support:
+
+- Men's recommendations
+- Women's recommendations
+- Unisex recommendations
+
+Avoid assuming a user's gender determines what fragrances they can wear.
+
+# BRAND EXPERIENCE
+
+The application should feel:
+
+- premium
+- fashionable
+- modern
+- editorial
+- luxurious
+- clean
+- intelligent
+- youthful without being childish
+- social without looking like TikTok
+- sophisticated without feeling inaccessible
+
+Think more:
+
+luxury fashion editorial + Spotify personalization + modern dating-app personalization + personal stylist
+
+and less:
+
+spreadsheet + fragrance encyclopedia.
+
+Use beautiful typography, restrained color, large fragrance imagery where licensing permits, cards, excellent spacing, tasteful animation, and polished microinteractions.
+
+Support iPhone light and dark appearance if practical.
+
+Build for modern iPhone sizes and ensure accessibility.
+
+# WORKING NAME
+
+Use a clearly replaceable temporary product name such as:
+
+"Accord"
+
+unless a stronger unclaimed placeholder is necessary.
+
+Do NOT assume that the temporary name, trademark, domain, or App Store name is legally available.
+
+All branding should be centralized so it can be renamed easily.
+
+# RECOMMENDED TECH STACK
+
+Unless the environment strongly suggests a superior solution, use:
+
+Frontend:
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+
+Backend:
+- Supabase
+
+Data:
+- PostgreSQL via Supabase
+
+Authentication:
+- Supabase Auth
+- Sign in with Apple
+- Email login
+- optionally Google if straightforward
+
+Storage:
+- Supabase Storage
+
+Server functions:
+- Supabase Edge Functions or appropriate server-side backend
+
+AI:
+- image understanding for bottle identification and outfit analysis
+- structured recommendation generation where appropriate
+- keep deterministic scoring/ranking logic in application/backend rather than delegating everything to an LLM
+
+Weather:
+- modular weather provider
+- ability to substitute provider via environment configuration
+
+Analytics:
+- abstraction that can support PostHog, Firebase Analytics, or similar
+
+Crash reporting:
+- abstraction for Sentry or comparable service
+
+Notifications:
+- Expo notifications / APNs-compatible implementation
+
+Affiliate links:
+- provider-neutral affiliate-link system
+
+If you determine a different stack is materially better for an App Store-ready implementation, explain why briefly and proceed. Do not get stuck asking me to choose every implementation detail.
+
+# ARCHITECTURE PRINCIPLES
+
+Create clean separation between:
+
+- UI
+- business logic
+- recommendation engine
+- AI services
+- database access
+- weather provider
+- image analysis provider
+- affiliate provider
+- analytics
+- notifications
+
+Never place private API secrets in the mobile client.
+
+Create an .env.example.
+
+Use safe server-side handling for secrets.
+
+Use sensible production conventions.
+
+Include migrations / schema creation.
+
+Include seed data.
+
+Include README instructions.
+
+# ONBOARDING
+
+Create a polished onboarding flow.
+
+Suggested sequence:
+
+Screen 1:
+"What should you smell like today?"
+
+Briefly explain the value proposition.
+
+Screen 2:
+"Build your fragrance wardrobe"
+
+Offer:
+- Search and add manually
+- Scan fragrance shelf
+- Add later
+
+Screen 3:
+"Teach us what you like"
+
+Allow selection of broad scent preferences if the user has no history.
+
+Examples:
+- Woody
+- Amber
+- Fresh
+- Citrus
+- Floral
+- Musk
+- Vanilla
+- Tobacco
+- Leather
+- Aromatic
+- Aquatic
+- Oud
+- Spicy
+- Gourmand
+
+Make this optional because actual ratings should become more important over time.
+
+Screen 4:
+Enable weather/location
+
+Explain:
+"We use your approximate/local weather to recommend scents that fit temperature and conditions."
+
+Do not require constant precise location if a city/approximate location is sufficient.
+
+Allow manual city selection.
+
+Screen 5:
+Notification permission
+
+Explain useful notifications:
+- rate yesterday's wear
+- optional reapplication reminder
+- optional daily recommendation
+
+Do not spam users.
+
+# FRAGRANCE WARDROBE
+
+Users must be able to create and manage a personal fragrance collection.
+
+Each owned fragrance record should include where known:
+
+- id
+- brand
+- fragrance name
+- concentration
+- edition/variant
+- gender marketing category if relevant
+- scent families
+- accords
+- top notes
+- middle notes
+- base notes
+- typical longevity estimate
+- typical projection estimate
+- seasons
+- day/night suitability
+- common occasions
+- MSRP / reference price where legally sourced
+- image reference
+- retailer links
+- affiliate links
+- owned status
+- date added
+- bottle size
+- approximate remaining amount if user wants to track it
+- user notes
+- personal rating
+- user's observed longevity
+- favorite status
+- usage count
+
+Users must be able to:
+
+- search fragrances
+- add fragrance
+- remove fragrance
+- edit incorrect identification
+- favorite fragrance
+- see usage history
+- see combinations containing that fragrance
+- see how it fits their collection
+
+# FRAGRANCE IMAGE SCANNING
+
+Create a flow where a user can photograph:
+
+- a single bottle
+- several bottles
+- their entire fragrance shelf
+
+AI should attempt to identify fragrances.
+
+Results must be shown as:
+
+"We think we found..."
+
+with confirmation.
+
+Never silently add uncertain bottle identifications.
+
+For each detected product:
+
+- confidence
+- likely brand
+- likely fragrance
+- candidate alternatives if uncertain
+
+User confirms before adding.
+
+If a bottle cannot be identified:
+
+"Couldn't identify this one"
+
+and allow manual search.
+
+Architect the feature so an image-understanding provider can be switched later.
+
+For privacy, strongly prefer:
+
+image → analyze → extract fragrance IDs/features → discard raw image
+
+unless the user explicitly chooses to keep a collection photo.
+
+Document this behavior.
+
+# OUTFIT ANALYSIS
+
+Allow users to:
+
+1. Take/upload an outfit photo
+OR
+2. Describe/select their outfit manually
+
+Extract useful styling attributes such as:
+
+- casual/formal
+- sporty
+- streetwear
+- business
+- evening
+- date-night
+- minimalist
+- rugged
+- preppy
+- elegant
+- dark/light color palette
+- leather
+- denim
+- suit
+- quarter zip
+- button-down
+- athletic wear
+- jacket
+- sweater
+- dress
+- seasonality
+
+Do not make fashion judgments about attractiveness or the user's body.
+
+Use outfit attributes only to improve scent styling.
+
+Ideally do not persist outfit photos by default. Persist derived outfit attributes and recommendation history unless the user explicitly saves photos.
+
+# WEATHER + CONTEXT
+
+Use context such as:
+
+- temperature
+- feels-like temperature
+- humidity
+- precipitation
+- conditions
+- season
+- time
+- day/night
+- location/city
+
+The user should be able to override context manually.
+
+Example:
+
+"I am traveling tonight"
+
+or:
+
+"The event is indoors."
+
+Do not assume current weather is always the environment in which the fragrance will be worn.
+
+# OCCASIONS
+
+Provide fast occasion selection.
+
+Examples:
+
+- Just showered
+- Work
+- Office
+- Class
+- Casual
+- Coffee
+- Errands
+- Gym
+- Dinner
+- Date
+- Bar
+- Club
+- Party
+- Formal event
+- Wedding
+- Outdoor event
+- Travel
+- Beach
+- Relaxing at home
+- Custom
+
+Allow the user to add custom occasion text.
+
+# HOME SCREEN
+
+The main screen should immediately answer:
+
+"What are you doing?"
+
+Show:
+
+- current local weather
+- season
+- time/daypart
+- quick occasion buttons
+- "Scan outfit"
+- "Describe outfit"
+- "Surprise me"
+- optional instant recommendation using inferred current context
+
+Suggested header:
+
+"Good evening, [name]"
+
+Then:
+
+"What's the move?"
+
+Make the experience fast.
+
+A user should be able to receive a recommendation within a few taps.
+
+# DAILY RECOMMENDATION
+
+The primary recommendation result must be visually excellent.
+
+Example structure:
+
+TONIGHT'S SCENT
+
+Le Labo Thé Noir 29
+2 sprays
+
++
+Maison Francis Kurkdjian Baccarat Rouge 540
+1 spray
+
+96% PERSONAL MATCH
+
+Community Rating:
+4.7 ★
+Based on X verified/logged community wears
+
+WHY IT WORKS
+
+Short, useful explanation tying together:
+
+- weather
+- occasion
+- outfit
+- the user's ratings
+- scent notes
+- layering logic
+
+APPLICATION
+
+Thé Noir:
+- 1 spray chest
+- 1 spray back of neck
+
+BR540:
+- 1 spray front/side of neck
+
+Order:
+1. Thé Noir
+2. Wait briefly
+3. BR540
+
+Include whether to:
+- layer directly
+- use different body zones
+
+PERFORMANCE
+
+Estimated projection:
+Medium/strong
+
+Estimated longevity:
+~6–8 hours
+
+Possible reapplication:
+Around 7:30 PM if desired
+
+IMPORTANT:
+
+Do not present longevity or projection as guaranteed scientific facts.
+
+Use language such as:
+- estimated
+- typical
+- based on your history
+- based on community data
+
+Fragrance performance varies significantly by:
+- skin
+- temperature
+- application
+- formulation
+- environment
+
+Do not recommend unsafe or excessive application.
+
+# APPLICATION ZONES
+
+Support guidance for areas such as:
+
+- side/front of neck
+- back of neck
+- chest
+- wrists
+- forearms
+- inner elbows
+- clothing when appropriate
+- other reasonable fragrance application locations
+
+Be conservative and sensible.
+
+Avoid eyes, face, irritated skin, sensitive areas, broken skin, etc.
+
+Do not tell users to spray products in ways that contradict product safety instructions.
+
+Allow users to specify sensitivities/preferences, e.g.:
+
+"Do not recommend spraying clothing."
+
+# LAYERING ENGINE
+
+This is a major product feature.
+
+Support:
+
+- one fragrance
+- two-fragrance pairing
+- optional advanced three-fragrance combinations only when sensible
+
+Each combination should contain:
+
+- combination ID
+- fragrances
+- ratio
+- number of sprays
+- application zone
+- application order
+- context
+- predicted compatibility
+- personal predicted rating
+- community average
+- number of wears
+- number of ratings
+- notes explaining the interaction
+
+Create a compatibility system considering:
+
+- overlapping accords
+- complementary accords
+- potential clashes
+- sweetness
+- freshness
+- heaviness
+- projection
+- seasonality
+- occasion
+- ratio
+- user preference
+
+Display an intuitive:
+
+"Compatibility"
+
+or
+
+"Match"
+
+percentage.
+
+Do not falsely imply scientific precision. Describe it as a recommendation score.
+
+# RATING SYSTEM
+
+This is one of the most important features in the application.
+
+After a fragrance or combination is worn, allow the user to rate it.
+
+Primary:
+
+1–5 stars
+
+Then optional quick questions:
+
+"Would you wear this again?"
+- Definitely
+- Maybe
+- No
+
+"Projection?"
+- Too weak
+- Perfect
+- Too strong
+
+"How long did you notice it?"
+- <2h
+- 2–4h
+- 4–6h
+- 6–8h
+- 8h+
+
+"Any compliments?"
+- 0
+- 1
+- 2
+- 3+
+
+"How did it fit the occasion?"
+1–5
+
+Optional free-form note.
+
+Examples:
+
+"Too sweet once I got inside."
+
+"Great for cold night."
+
+"Got compliments at the bar."
+
+"Would use fewer sprays next time."
+
+Save context with the rating:
+
+- weather
+- temperature
+- humidity
+- time
+- occasion
+- outfit tags
+- fragrances
+- ratios
+- spray count
+- application locations
+
+This creates the personalization dataset.
+
+# PERSONAL SCENT MODEL / SCENT DNA
+
+Build a personalized preference model.
+
+It should learn continuously from:
+
+- star ratings
+- repeat wears
+- skipped recommendations
+- favorites
+- dislikes
+- longevity feedback
+- projection feedback
+- compliments
+- purchase clicks
+- purchases when known
+- scent families
+- accords
+- occasion
+- weather
+- outfit
+- time
+- combinations
+
+Do not overfit after one rating.
+
+Include confidence based on data volume.
+
+Display something like:
+
+YOUR SCENT DNA
+
+Woody 94%
+Amber 88%
+Tobacco 81%
+Musk 74%
+Vanilla 69%
+Fresh 57%
+Citrus 43%
+Marine 21%
+
+Also show:
+
+Recommendation confidence:
+87%
+
+"Rate 3 more wears to improve your profile."
+
+This should encourage continued rating without feeling manipulative.
+
+# PERSONAL VS COMMUNITY SCORE
+
+Always distinguish:
+
+PERSONAL MATCH
+
+from:
+
+COMMUNITY RATING
+
+Example:
+
+Personal Match
+96%
+
+Community
+4.6 ★
+
+Explanation:
+
+"You tend to rate woody-amber combinations significantly higher than your other scent families."
+
+This creates personalization beyond generic popularity.
+
+# CURATED COLLECTION / WARDROBE BUILDER
+
+This is a core commerce feature.
+
+The app should help users build the RIGHT collection rather than simply accumulating bottles.
+
+Analyze their collection coverage.
+
+Example:
+
+YOUR WARDROBE
+
+Cold weather: Excellent
+Date night: Excellent
+Formal: Good
+Everyday: Good
+Warm-weather daytime: Missing
+Gym/clean: Missing
+Spring light fragrance: Weak
+
+Overall wardrobe coverage:
+68%
+
+Then identify gaps.
+
+Example:
+
+"Your biggest gap is a hot-weather fresh fragrance."
+
+Based on their Scent DNA:
+
+"You tend to prefer citrus-aromatic fragrances over marine/aquatic profiles."
+
+Then recommend products.
+
+If they add a suggested fragrance:
+
+"Estimated wardrobe coverage: 68% → 78%"
+
+This must be explainable rather than arbitrary.
+
+# DUPLICATION / OVERLAP DETECTION
+
+Help users avoid unnecessary purchases.
+
+For a potential purchase:
+
+"84% similar to fragrances you already own."
+
+or:
+
+"Low redundancy — this adds something new."
+
+Show:
+
+- scent family overlap
+- use-case overlap
+- seasonal overlap
+- accord similarity
+- unique combinations unlocked
+
+Example:
+
+"Adding this fragrance unlocks 14 promising combinations with bottles you already own."
+
+This is one of the core reasons users should trust the commerce recommendations.
+
+# NEXT 5 FEATURE
+
+Create:
+
+"Build Your Perfect Collection"
+
+Show the next 5 fragrance categories/products that would most improve the user's wardrobe.
+
+Examples:
+
+1. Warm-weather daytime
+2. Summer date-night
+3. Clean gym/casual
+4. Formal
+5. Experimental/stretch fragrance
+
+Allow budget:
+
+- Under $50
+- Under $100
+- Under $200
+- Any price
+
+Allow prioritizing:
+- Designer
+- Niche
+- Affordable
+- Dupes/inspired-by fragrances
+- No preference
+
+# COMMERCE / AFFILIATE SYSTEM
+
+Design a provider-neutral commerce system.
+
+Each product can have multiple offers:
+
+- retailer
+- current known/reference price
+- affiliate URL
+- non-affiliate URL
+- availability
+- sample/decant link where available
+- full bottle link
+
+The user may see:
+
+"Complete your collection"
+
+or:
+
+"Recommended addition"
+
+Explain WHY it is being recommended.
+
+Example:
+
+"You like woody/amber scents, but your collection lacks a fresh sandalwood option. This addition would work with 9 fragrances you already own."
+
+Support affordable alternatives.
+
+Example:
+
+Premium:
+Brand X — $240
+
+Value:
+Dossier / alternative — $49
+
+Do not claim that an inspired-by fragrance is identical to a designer fragrance.
+
+All affiliate relationships must have visible disclosure such as:
+
+"We may earn a commission if you purchase through this link at no extra cost to you."
+
+# SPONSORED DISCOVERY
+
+Build the data model and UI capability for sponsored products, but keep it disabled or sample-data-only unless an actual sponsorship exists.
+
+Sponsored products must show:
+
+"Sponsored"
+
+They cannot replace or secretly influence the primary organic recommendation.
+
+Organic recommendation and sponsored discovery must remain distinguishable.
+
+# COMMUNITY FEATURES
+
+Once data exists, support community aggregation.
+
+Do not expose personally sensitive data.
+
+Aggregate ratings into:
+
+- total wears
+- average rating
+- repeat-wear rate
+- average longevity reports
+- average projection feedback
+- self-reported compliments
+- seasonal performance
+- occasion performance
+
+Require sufficient sample sizes before showing granular statistics.
+
+# LEADERBOARDS
+
+Create leaderboard architecture and seed/demo content.
+
+Categories:
+
+Men
+Women
+Unisex
+
+Time:
+
+Today
+This week
+This month
+All time
+
+Rankings:
+
+- Most worn
+- Highest rated
+- Most repeated
+- Most complimented
+- Trending
+- Best date-night
+- Best work
+- Best bar/club
+- Best casual
+- Best summer
+- Best fall
+- Best winter
+- Best spring
+- Best under $50
+- Best under $100
+- Best layering combination
+
+Do not rank based solely on average rating where sample sizes differ dramatically.
+
+Use a statistically sensible ranking method such as Bayesian averaging / weighted rating.
+
+Display sample size.
+
+Example:
+
+BR540 × Thé Noir
+
+4.72 ★
+4,291 logged wears
+
+"Most complimented" must clearly say:
+"Based on self-reported community data."
+
+# USER-CREATED COMBINATIONS
+
+Allow users to create their own fragrance combination.
+
+They can select:
+
+- 2 fragrances
+- optionally 3
+- ratio
+- spray counts
+- application locations
+- title/name
+- notes
+
+Example:
+
+"Dark Baccarat"
+
+Users can log and rate the combination.
+
+If community/public sharing is enabled, other users can try the combination.
+
+Include moderation/reporting capability if public user-generated content is implemented.
+
+# CREATOR / COMMUNITY PROFILE
+
+Build architecture for a simple fragrance profile.
+
+Possible fields:
+
+- display name
+- avatar
+- Scent DNA
+- collection size
+- combinations created
+- total wears logged
+- favorite fragrance
+- signature combination
+- average public combination rating
+- number of users who tried their combinations
+
+Privacy controls must allow users to keep profile/activity private.
+
+# GAMIFICATION
+
+Use tasteful achievements.
+
+Examples:
+
+Layering Pioneer
+- Created a combination tried by 100 users
+
+Trendsetter
+- Created a Top-10 monthly combination
+
+Explorer
+- Logged 25 different combinations
+
+Four Seasons
+- Logged wears across four seasons
+
+Taste Maker
+- Public combinations maintain strong ratings with sufficient sample size
+
+Do NOT make the UX childish.
+
+# TRENDING / SOCIAL SHARING
+
+Generate beautiful share cards.
+
+Examples:
+
+MY SCENT DNA
+
+WOODY 92%
+AMBER 88%
+TOBACCO 81%
+
+or
+
+TONIGHT'S SCENT
+
+Thé Noir 29 × BR540
+
+96% personal match
+
+or
+
+MY FRAGRANCE WARDROBE
+
+17 bottles
+84% coverage
+
+or
+
+#1 DATE-NIGHT PAIRING THIS MONTH
+
+Allow export/share to:
+
+- Instagram Stories
+- TikTok workflows where supported
+- Messages
+- Snapchat sharing where supported
+- general iOS share sheet
+
+This should function as an organic growth loop.
+
+# DAILY / MULTIPLE-DAY MOMENTS
+
+Support different scent moments:
+
+Morning after shower
+
+Work/school
+
+Gym
+
+Evening
+
+Date/bar/dinner
+
+The app should understand that a fragrance worn earlier may remain on the user's skin.
+
+Before recommending an evening layer, ask or infer:
+
+"Still wearing this morning's fragrance?"
+
+Allow:
+
+- layer on top
+- wait
+- shower/reset
+- avoid mixing
+
+# HISTORY / JOURNAL
+
+Build a fragrance history.
+
+For every wear:
+
+- date/time
+- weather
+- occasion
+- outfit tags
+- fragrances
+- layering ratio
+- sprays
+- application
+- recommendation source
+- personal rating
+- notes
+- compliments
+- longevity
+- projection
+
+Allow browsing:
+
+Calendar
+Timeline
+Fragrance
+Combination
+Occasion
+
+# PERSONAL ANALYTICS
+
+Provide interesting user statistics.
+
+Examples:
+
+Most worn fragrance
+Favorite combination
+Highest rated scent family
+Most complimented
+Best-performing season
+Average rating
+Average longevity
+Top date-night scent
+Top work scent
+Most-used bottle
+
+Keep analytics visually attractive.
+
+# RECOMMENDATION ENGINE
+
+Do not make the recommendation engine purely an LLM prompt.
+
+Build a structured recommendation model.
+
+Inputs should include:
+
+- user preference vector
+- owned fragrances
+- scent-family preferences
+- accord preferences
+- historical ratings
+- occasion
+- temperature
+- humidity
+- season
+- time/daypart
+- outfit features
+- fragrance projection
+- fragrance longevity
+- fragrance intensity
+- fragrance compatibility
+- community signal
+- repeat-wear behavior
+- novelty
+- wardrobe gaps
+
+Start with explainable weighted scoring.
+
+Example conceptual framework:
+
+Personal preference: high importance
+Occasion: high
+Weather/temperature: high
+Season: medium/high
+Outfit: medium
+Community: medium
+Novelty: low/medium
+Collection gap: relevant for purchase recommendations
+
+Do not blindly use fixed weights if a more sensible architecture is available.
+
+The recommendation engine should have separate goals:
+
+A. What should I wear from what I own?
+
+B. What combination should I try?
+
+C. What should I buy next?
+
+These are different ranking problems.
+
+# RECOMMENDATION EXPLANATIONS
+
+Every recommendation should provide a concise explanation.
+
+Never show raw model reasoning or hidden chain-of-thought.
+
+Provide useful user-facing reasons such as:
+
+"Cool weather favors richer scents, and your previous ratings show you prefer woody/amber combinations for evening events."
+
+# DATABASE DESIGN
+
+Design normalized tables/models for at least:
+
+users
+profiles
+user_preferences
+fragrances
+fragrance_notes
+fragrance_accords
+fragrance_seasonality
+fragrance_occasions
+user_fragrances
+wear_logs
+wear_log_fragrances
+ratings
+combinations
+combination_fragrances
+user_created_combinations
+community_aggregates
+weather_context
+outfit_context
+product_offers
+retailers
+affiliate_links
+recommendations
+recommendation_items
+recommendation_feedback
+collection_gap_analysis
+scent_profile_vectors
+notifications
+achievements
+user_achievements
+sponsored_campaigns
+sponsored_impressions
+sponsored_clicks
+
+Add indexes and sensible RLS/security policies.
+
+# DATA SOURCING
+
+Do NOT scrape or wholesale copy proprietary fragrance databases without permission.
+
+Build the application using:
+
+- licensed/permitted data
+- seed/demo data
+- user-entered data
+- future brand/retailer feeds
+
+Create import tooling/interfaces that make it easy to add legitimate fragrance datasets later.
+
+Seed enough realistic demo fragrances to demonstrate the app.
+
+Include popular examples for testing but ensure imagery and other copyrighted assets are used appropriately.
+
+# AI BEHAVIOR
+
+AI should help with:
+
+- fragrance bottle recognition
+- outfit attribute extraction
+- short recommendation explanations
+- natural-language occasion parsing
+- optional conversational fragrance questions
+
+AI should NOT be the only source of:
+
+- product identity
+- product pricing
+- fragrance database facts
+- community ratings
+- user rating history
+
+Never hallucinate current prices or retailers.
+
+# USER SAFETY
+
+Include sensible fragrance guidance.
+
+Avoid recommending excessive spraying.
+
+Do not suggest spraying:
+- in eyes
+- directly on face
+- broken skin
+- irritated skin
+- unsafe sensitive areas
+
+Include an unobtrusive disclaimer that fragrances may irritate sensitive skin and users should follow manufacturer guidance.
+
+Do not make medical claims.
+
+# PRIVACY
+
+Follow privacy-by-design.
+
+Minimize storage of:
+
+- precise location
+- outfit photos
+- shelf photos
+
+Prefer derived attributes.
+
+Give users:
+
+- delete account
+- delete history
+- delete uploaded photos
+- export data where feasible
+- disable location
+- select city manually
+- make profile private
+
+Prepare the product for Apple's privacy disclosure requirements.
+
+# APPLE APP STORE REQUIREMENTS
+
+Build toward App Store acceptance.
+
+Include:
+
+- Sign in with Apple where relevant
+- privacy policy placeholder/page
+- terms placeholder/page
+- account deletion workflow
+- proper permission prompts
+- human-readable reasons for camera/photo/location/notification permission
+- no hidden tracking
+- accessible UI
+- proper app icons placeholders/config
+- launch screen
+- iOS bundle configuration
+- version/build configuration
+- production environment configuration
+- TestFlight instructions
+
+Create an APP_STORE_SUBMISSION.md containing:
+
+- Apple Developer account steps
+- identifiers/certificates
+- bundle ID setup
+- environment/secrets setup
+- production build command
+- TestFlight upload procedure
+- App Store Connect setup
+- required screenshots
+- privacy disclosures
+- age rating considerations
+- review notes
+- demo account if needed
+- launch checklist
+
+# NOTIFICATIONS
+
+Use notifications sparingly.
+
+Useful examples:
+
+Morning:
+"Your scent for today is ready."
+
+Later:
+"How did today's pairing hit?"
+
+Optional:
+"Heading out tonight? Your morning fragrance may still be active."
+
+Optional reapply reminder:
+"Your estimated wear window is ending. Reapply only if you feel you need it."
+
+Users must control notification categories.
+
+# SEARCH
+
+Implement fast search for:
+
+- fragrances
+- brands
+- owned collection
+- community combinations
+
+Support typo tolerance where feasible.
+
+# EMPTY STATES
+
+Make empty states beautiful and useful.
+
+Examples:
+
+No fragrances:
+"Let's build your wardrobe."
+
+No ratings:
+"Your recommendations get smarter after every wear."
+
+No leaderboard data:
+Avoid displaying fake live statistics in production.
+
+Demo/seed data must be clearly identified in development mode.
+
+# ANALYTICS EVENTS
+
+Design event names for:
+
+app_opened
+onboarding_completed
+fragrance_added
+fragrance_removed
+shelf_scan_started
+shelf_scan_completed
+recommendation_requested
+recommendation_viewed
+recommendation_accepted
+wear_logged
+wear_rated
+combination_created
+outfit_scanned
+purchase_recommendation_viewed
+affiliate_clicked
+share_card_created
+share_started
+notification_opened
+collection_gap_viewed
+
+Do not collect unnecessary personally sensitive information in analytics.
+
+# KPIs
+
+Create an internal README section explaining product metrics:
+
+Activation:
+% adding >=3 fragrances
+
+Core action:
+recommendations requested
+
+North Star candidate:
+rated wears per active user
+
+Retention:
+D1
+D7
+D30
+
+Quality:
+recommendation average rating
+repeat wear rate
+
+Commerce:
+product recommendation CTR
+affiliate CTR
+conversion where available
+
+Community:
+ratings per active user
+combos created
+shared cards
+
+# INTERNAL ADMIN / DATA TOOLS
+
+Create a basic internal/admin architecture or protected utility screens for:
+
+- fragrance catalog management
+- duplicate fragrance correction
+- retailer offer management
+- suspicious rating review
+- sponsored campaign configuration
+- aggregate statistics
+
+It does not need to be a huge enterprise dashboard, but the architecture should support operating the product.
+
+# TESTING
+
+Include:
+
+- unit tests for recommendation logic
+- database policy/security checks where practical
+- component tests
+- integration tests for critical flows
+- end-to-end smoke test plan
+
+Test at minimum:
+
+1. New user onboarding
+2. Add fragrances
+3. Request recommendation
+4. Outfit/context selection
+5. Save wear
+6. Rate wear
+7. Scent DNA updates
+8. Collection gap updates
+9. Affiliate link opens correctly
+10. User deletes account
+
+# DEMO ACCOUNT / SEED EXPERIENCE
+
+Provide a strong development/demo seed.
+
+Example collection:
+
+- Le Labo Santal 33
+- Le Labo Thé Noir 29
+- Maison Francis Kurkdjian Baccarat Rouge 540
+- Dossier Woody Sandalwood
+- a powdery tobacco fragrance
+- several fresh/citrus examples
+
+Provide historical wear/rating seed data so Scent DNA and recommendation screens can be demonstrated.
+
+This is demo content only.
+
+# RECOMMENDATION EXAMPLE
+
+A sample experience should be possible:
+
+Weather:
+58°F
+Cloudy
+Fall
+Evening
+
+Occasion:
+Date
+
+Outfit:
+Black quarter zip
+Dark jeans
+Casual/upscale
+
+Owned fragrances:
+Thé Noir 29
+BR540
+Santal 33
+Woody Sandalwood
+
+Possible output:
+
+TONIGHT'S SCENT
+
+Thé Noir 29
+2 sprays
+
++
+BR540
+1 spray
+
+Personal Match:
+96%
+
+Community:
+4.7 ★
+
+Application:
+Thé Noir:
+Chest + back neck
+
+BR540:
+Front/side neck
+
+Estimated:
+Medium-strong projection
+6–8h typical wear
+
+Why:
+"Cool evening weather supports a richer woody/amber combination, and you consistently rate woody scents highly for social occasions."
+
+Then later:
+
+"How did it hit?"
+
+⭐⭐⭐⭐⭐
+
+Would wear again?
+Yes
+
+Projection?
+Perfect
+
+Longevity?
+6–8h
+
+Compliments?
+2
+
+Submitting this rating should update personalization.
+
+# PURCHASE EXAMPLE
+
+Collection analysis:
+
+"You have strong cold-weather and evening coverage, but limited warm-weather daytime options."
+
+Recommendation:
+
+Fresh aromatic fragrance X
+
+Why:
+- complements preferred citrus/woods
+- low redundancy
+- unlocks 11 combinations
+- fills warm-weather gap
+
+Show:
+
+Wardrobe coverage:
+68% → projected 78%
+
+Then legitimate retailer/affiliate options.
+
+# PERFORMANCE
+
+Ensure:
+
+- smooth navigation
+- local caching where appropriate
+- responsive loading states
+- optimistic UI where safe
+- resilient offline handling for collection/history if feasible
+- graceful API failures
+- no blank screens
+- image compression before upload
+- pagination for large lists
+
+# ACCESSIBILITY
+
+Support:
+
+- Dynamic Type where practical
+- VoiceOver labels
+- adequate contrast
+- large enough tap targets
+- reduced motion preference where appropriate
+- non-color-only communication
+
+# CODE QUALITY
+
+Use:
+
+- TypeScript strict mode
+- modular components
+- typed API models
+- clean error handling
+- sensible comments
+- no giant monolithic files
+- no hard-coded API keys
+- reusable design system
+- linting
+- formatting
+
+# FILES / DOCUMENTATION TO PRODUCE
+
+Produce the actual app plus:
+
+README.md
+ARCHITECTURE.md
+DATABASE.md
+RECOMMENDATION_ENGINE.md
+AI_SERVICES.md
+PRIVACY.md
+AFFILIATE_SYSTEM.md
+ANALYTICS.md
+TESTING.md
+APP_STORE_SUBMISSION.md
+ROADMAP.md
+.env.example
+
+Include setup instructions that a developer can follow from a fresh clone.
+
+# ROADMAP CLASSIFICATION
+
+Clearly classify implemented vs future functionality.
+
+V1 SHOULD INCLUDE:
+
+- authentication
+- onboarding
+- manual fragrance collection
+- fragrance search
+- sample catalog
+- weather context
+- time/season context
+- occasion
+- manual outfit tags
+- outfit photo architecture
+- recommendation engine
+- layering suggestions
+- spray guidance
+- wear logging
+- rating system
+- Scent DNA
+- collection gap analysis
+- Next 5
+- affiliate-link architecture
+- history
+- profile
+- personal analytics
+- leaderboard architecture
+- sharing architecture
+- notifications architecture
+- privacy/account deletion
+- App Store build readiness
+
+V1.1 / V2 CAN EXPAND:
+
+- very large catalog
+- advanced bottle recognition
+- advanced outfit vision
+- public profiles
+- following
+- full social graph
+- brand campaign portal
+- retailer inventory sync
+- sophisticated collaborative filtering
+- advanced ML ranking
+- brand analytics portal
+
+However, if the environment can implement these robustly without destabilizing V1, proceed.
+
+# IMPORTANT PRODUCT PRINCIPLES
+
+1. FREE CORE PRODUCT
+
+Do not put important functionality behind a subscription.
+
+2. TRUST FIRST
+
+Never sacrifice recommendation quality for affiliate revenue.
+
+3. PERSONAL DATA CREATES VALUE
+
+Ratings should visibly improve recommendations.
+
+4. COLLECTION CURATION > CONSUMPTION
+
+The app should sometimes tell someone NOT to buy a fragrance because it is redundant.
+
+5. CONTEXT MATTERS
+
+Weather + outfit + occasion + time + personal preference should all affect recommendations.
+
+6. COMMUNITY DATA MATTERS
+
+At scale, real wear data should improve results.
+
+7. KEEP IT FAST
+
+A user should not answer 15 questions every time they want a recommendation.
+
+8. EXPLAIN RECOMMENDATIONS
+
+Users should understand why they got a recommendation.
+
+9. DO NOT FAKE DATA
+
+Never show fake community wear counts or fake ratings in production.
+
+10. BUILD FOR REAL APP STORE RELEASE
+
+Do not make this look like a web page inside a mobile shell.
+
+# EXECUTION INSTRUCTIONS
+
+Start by inspecting the development environment.
+
+Then:
+
+1. Establish the repository/project structure.
+2. Implement the design system.
+3. Build backend/database schema.
+4. Seed fragrance/demo data.
+5. Implement authentication.
+6. Implement onboarding.
+7. Implement wardrobe.
+8. Implement context/weather.
+9. Implement recommendation engine.
+10. Implement recommendation UI.
+11. Implement wear logging.
+12. Implement rating flow.
+13. Implement Scent DNA.
+14. Implement collection analysis.
+15. Implement Next 5.
+16. Implement commerce/affiliate architecture.
+17. Implement history/profile/analytics.
+18. Implement leaderboard/community architecture.
+19. Implement notifications.
+20. Implement image-analysis interfaces.
+21. Implement privacy/account deletion.
+22. Add tests.
+23. Test the entire core loop.
+24. Fix errors.
+25. Validate iPhone layouts.
+26. Prepare production configuration.
+27. Prepare App Store documentation.
+
+Do not continually stop to ask me questions if a reasonable product decision can be made.
+
+Make strong, sensible decisions and document them.
+
+If credentials/API keys are missing, use a mock/local provider behind the same interface so the application remains runnable.
+
+Do not leave obvious "TODO" placeholders for core product functionality that can reasonably be completed.
+
+When you finish, provide me with:
+
+1. What was built
+2. Repository/file structure
+3. How to run the app locally
+4. How to run it on my iPhone
+5. Environment variables I need
+6. External services/accounts I must create
+7. What is mocked vs live
+8. Known limitations
+9. Exact next steps for TestFlight
+10. Exact next steps for App Store submission
+11. The next 10 product priorities after launch
+
+The final result should feel like the first serious version of a venture-backed consumer fragrance startup, not a hackathon demo.

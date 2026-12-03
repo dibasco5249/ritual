@@ -1,0 +1,10 @@
+{
+  "initial": "R.",
+  "defaultBundleId": "com.ritual77.ritual",
+  "scheme": "ritual",
+  "demoHouse": "RITUAL Studio",
+  "tagline": "Your daily scent ritual",
+  "name": "RITUAL",
+  "slug": "ritual",
+  "version": "1.3.0"
+}

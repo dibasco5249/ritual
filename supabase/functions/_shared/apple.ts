@@ -1,0 +1,6 @@
+import {SignJWT,importPKCS8} from 'npm:jose@6';
+import {HttpError} from './http.ts';
+export async function appleSecret(){const key=Deno.env.get('APPLE_PRIVATE_KEY');if(!key)throw new HttpError(503,'Apple account services are not configured.');return new SignJWT({}).setProtectedHeader({alg:'ES256',kid:Deno.env.get('APPLE_KEY_ID')!}).setIssuer(Deno.env.get('APPLE_TEAM_ID')!).setSubject(Deno.env.get('APPLE_CLIENT_ID')!).setAudience('https://appleid.apple.com').setIssuedAt().setExpirationTime('5m').sign(await importPKCS8(key.replace(/\\n/g,'\n'),'ES256'));}
+async function encryptionKey(){const encoded=Deno.env.get('TOKEN_ENCRYPTION_KEY');if(!encoded)throw new HttpError(503,'Token encryption unavailable.');return crypto.subtle.importKey('raw',Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)),{name:'AES-GCM'},false,['encrypt','decrypt']);}
+export async function encrypt(text:string){const iv=crypto.getRandomValues(new Uint8Array(12));const encrypted=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await encryptionKey(),new TextEncoder().encode(text)));return btoa(String.fromCharCode(...iv,...encrypted));}
+export async function decrypt(text:string){const bytes=Uint8Array.from(atob(text),c=>c.charCodeAt(0));return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},await encryptionKey(),bytes.slice(12)));}

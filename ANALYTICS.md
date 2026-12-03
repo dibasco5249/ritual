@@ -1,0 +1,7 @@
+# Analytics and observability
+
+The event contract is defined in `src/services/integrations.ts`: app_opened, onboarding_completed, fragrance_added, fragrance_removed, shelf_scan_started/completed, recommendation_requested/viewed/accepted, wear_logged, wear_rated, combination_created, outfit_scanned, purchase_recommendation_viewed, affiliate_clicked, share_card_created, share_started, notification_opened, collection_gap_viewed.
+
+The default adapter is a no-op. Only the commerce boundary currently calls its event; the remaining names are a contract for later instrumentation, not an implemented metrics dashboard. Wire events at domain/service boundaries after choosing a provider, consent policy and retention. Do not log user-entered notes, exact coordinates, images, auth tokens, emails, display names or wardrobe IDs unnecessarily. Separate demo environments and synthetic traffic. Crash reporting is a local development warning adapter; no Sentry credentials or remote crash collector is active.
+
+Definitions: activation is >=3 owned fragrances; rated wears per active user is the North Star candidate. D1/D7/D30 should use fixed eligible cohorts with user-local dates. Recommendation quality requires linking a recommendation to a later wear/rating, not equating a tap with satisfaction. Track repeat rate, opt-out rate and sparse-data confidence alongside average stars. Use denominators for CTR and count conversions only from verifiable provider callbacks. Roll out analytics gradually with data-quality tests and documented deletion handling.

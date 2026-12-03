@@ -1,0 +1,30 @@
+project_id = "accord"
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+[db]
+port = 54322
+major_version = 17
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+[auth]
+enabled = true
+site_url = "accord://"
+additional_redirect_urls = ["accord://**"]
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+[functions.weather]
+verify_jwt = false
+[functions.analyze-image]
+verify_jwt = false
+[functions.apple-token]
+verify_jwt = false
+[functions.delete-account]
+verify_jwt = false
+
+[functions.fragrance-search]
+verify_jwt = false

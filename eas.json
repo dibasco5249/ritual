@@ -1,0 +1,23 @@
+{
+  "cli": { "version": ">= 16.0.0", "appVersionSource": "remote" },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "environment": "development"
+    },
+    "preview": { "distribution": "internal", "environment": "preview" },
+    "testflight": {
+      "distribution": "store",
+      "autoIncrement": true,
+      "environment": "preview",
+      "env": { "RITUAL_RELEASE": "false", "ACCORD_RELEASE": "false" }
+    },
+    "production": {
+      "autoIncrement": true,
+      "environment": "production",
+      "env": { "RITUAL_RELEASE": "true" }
+    }
+  },
+  "submit": { "testflight": {}, "production": {} }
+}

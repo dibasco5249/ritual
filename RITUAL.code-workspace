@@ -1,0 +1,14 @@
+{
+  "folders": [{ "name": "RITUAL", "path": "." }],
+  "settings": { "typescript.tsdk": "node_modules/typescript/lib", "files.exclude": { "**/node_modules": true, "**/.expo": true, "web-dist": true, "ios-dist": true } },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      { "label": "RITUAL: Open browser preview", "type": "shell", "command": "& './Open RITUAL.cmd'", "problemMatcher": [] },
+      { "label": "RITUAL: Check iPhone preparation", "type": "shell", "command": "node scripts/ios-ready.mjs", "problemMatcher": [] },
+      { "label": "RITUAL: Check types", "type": "shell", "command": "npm.cmd run typecheck", "problemMatcher": "$tsc" },
+      { "label": "RITUAL: Run tests", "type": "shell", "command": "npm.cmd test", "problemMatcher": [] },
+      { "label": "RITUAL: Build iPhone app after Apple approval", "type": "shell", "command": "& './Build RITUAL iPhone.cmd'", "problemMatcher": [] }
+    ]
+  }
+}

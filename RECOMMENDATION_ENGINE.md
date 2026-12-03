@@ -1,0 +1,13 @@
+# Explainable recommendations
+
+Three separate functions answer different questions: `recommend` ranks owned singles and compatible pairs, `compatibility` decides plausible pairings, and `nextFive` ranks unowned collection additions. Commerce metadata has no path into organic wear scores.
+
+The initial personal family score starts at 72 for explicitly preferred families and 50 otherwise, with a five-observation prior. Each rated wear contributes a 0–100 transform of its 1–5 stars. “Would not wear again” adds a small penalty. Confidence is `n / (n + 12)` and is labeled data-volume confidence, not empirically calibrated accuracy. Pair ratings update shared family signals and a modest combination-specific score; they do not prove each ingredient was individually liked.
+
+Wear score weights: personal taste 36%, occasion 22%, effective temperature 16%, season 8%, outfit 6%, daypart 4%, novelty 4%, favorite 4%. Humid heat discourages heavy scents. Indoor context uses a neutral indoor temperature. Prior strong-projection feedback can reduce spray counts. At least three personal longevity reports replace generic longevity estimates. Skips penalize the exact suggestion. These weights are editorial hypotheses and need evaluation with consented real wear outcomes.
+
+Compatibility rewards shared accords and complementary woody pairings, penalizes two very strong/sweet fragrances and some aquatic/oud clashes. Only pairs above the compatibility threshold are generated. Pair keys are order-independent; custom application order is preserved. Up to three total sprays in default guidance, fewer for gentle preferences, hot conditions or close settings. Gym returns a fragrance-free empty result. Existing scent context suppresses new combinations and displays a wait/reset recommendation.
+
+Coverage is six binary roles, not an opaque percentage: warm-weather daytime, dates, work/class, cold weather, formal occasions, spring/easygoing. A candidate's projected coverage is recomputed by adding it. Redundancy is weighted Jaccard similarity of families, accords, occasions and seasons. High redundancy explicitly suggests skipping a purchase. Next 5 is a ranked set of individual counterfactual additions; percentages are each relative to the current wardrobe, not a cumulative shopping plan. Unknown prices never satisfy a budget filter.
+
+Current exclusions: advanced triples, learned accord-level/context-specific interactions, collaborative filtering, purchase-derived preference learning, and empirically calibrated predicted stars. No LLM invents scores, retail prices, community counts or performance claims. These limitations are intentional and listed in ROADMAP.
